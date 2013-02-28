@@ -2,7 +2,7 @@ The plugin should be able to generate simple to moderately complex objects and s
 
 Further refinements to the object graph persistence are being worked on, and it's definitely possible to get your domain objects configured such that the plugin (or any other code) will be unable to automatically create and save an object.
 
-==== Simple Application Example ====
+#### Simple Application Example 
 
 Create a new application called bookstore and install the build-test-data plugin:
 
@@ -139,4 +139,4 @@ With the 1.1 release of the build-test-data, a new method called buildLazy has b
 
 I find buildLazy to be really useful in grails console sessions where I want to create some dummy test data once and then do a number of operations on it.  Previously, I had to comment out all the creation logic so that new objects weren't getting created on every script execution.   Now it'll just return them and I can focus on writing the console code I wanted to try out rather than messing with the creation logic.
 
-See the [[SampleCode]] page for additional examples.
+See the [Sample Code](SampleCode) page for additional examples.
