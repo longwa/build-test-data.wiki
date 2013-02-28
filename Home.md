@@ -1,4 +1,4 @@
-== The Build Test Data Grails Plugin ==
+## The Build Test Data Grails Plugin 
 
 Creating maintainable test data is hard.  Often an entire object graph needs to be created to support the instantiation of a single domain object.  This leads to either the cutting and pasting of that creation code, or relying on a canned set of objects that we've grown over time and maintained as the domain objects change.  After a while, adding just one more Widget to that set of canned data ends up breaking tests just about every time.
 
@@ -25,7 +25,7 @@ In a unit test, you'll just use an annotation to let it know what domain class y
             def author = Author.build()
         ...
 
-=== Plugin Objectives ===
+### Plugin Objectives 
 
 * The definition of the domain objects under test should be next to the test code, this improves test comprehension.
 * You should only need to create those fields and objects that are pertinent to the test.  Other test setup is noise that obfuscates the meaning of the test.
@@ -33,12 +33,12 @@ In a unit test, you'll just use an annotation to let it know what domain class y
 * Changes to domain objects that do not affect the the code under test should not break the test.
 
 
-* [[Features]]
-* [[http://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277|Overview Presentation]]
-* [[Installation]]
-* [[BasicUsage|Basic Usage]]
-* [[UnitTestSupport|Unit Test Support]] - as of Grails 2.0
-* [[SampleCode|Sample Code]]
-* [[TestDataConfig|Configuration using TestDataConfig]]
-* [[OtherTestDataCreationStrengthsWeaknesses|Other Test Data Creation Patterns]]
-* [[ReleaseNotes|Release Notes/Upgrade Instructions]]
+* [Features](Features)
+* [Overview Presentation](http://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277)
+* [Installation](Installation)
+* [Basic Usage](BasicUsage)
+* [Unit Test Support](UnitTestSupport) - as of Grails 2.0
+* [SampleCode|Sample Code](SampleCode)
+* [Configuration using TestDataConfig](TestDataConfig)
+* [Other Test Data Creation Patterns](OtherTestDataCreationStrengthsWeaknesses)
+* [Release Notes/Upgrade Instructions](ReleaseNotes)
