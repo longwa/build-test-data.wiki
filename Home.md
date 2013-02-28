@@ -33,12 +33,12 @@ In a unit test, you'll just use an annotation to let it know what domain class y
 * Changes to domain objects that do not affect the the code under test should not break the test.
 
 
-* [Features](Features)
+* [Features](wiki/Features)
 * [Overview Presentation](http://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277)
-* [Installation](Installation)
-* [Basic Usage](BasicUsage)
-* [Unit Test Support](UnitTestSupport) - as of Grails 2.0
-* [SampleCode|Sample Code](SampleCode)
-* [Configuration using TestDataConfig](TestDataConfig)
-* [Other Test Data Creation Patterns](OtherTestDataCreationStrengthsWeaknesses)
-* [Release Notes/Upgrade Instructions](ReleaseNotes)
+* [Installation](wiki/Installation)
+* [Basic Usage](wiki/BasicUsage)
+* [Unit Test Support](wiki/UnitTestSupport) - as of Grails 2.0
+* [SampleCode|Sample Code](wiki/SampleCode)
+* [Configuration using TestDataConfig](wiki/TestDataConfig)
+* [Other Test Data Creation Patterns](wiki/OtherTestDataCreationStrengthsWeaknesses)
+* [Release Notes/Upgrade Instructions](wiki/ReleaseNotes)
