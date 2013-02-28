@@ -15,7 +15,8 @@
 * Updated for use with **Grails 1.1.1/Groovy 1.6.3**
 * **Added support for JodaTime** as well as any other class that can be persisted that has a zero-arg constructor
 * Modified the way config files work. See [[TestDataConfig]] for examples.   **Lists of values that are iterated through are no longer supported**, instead you now can either specify a static value that's always returned (the norm by far), or a closure that gets called and can generate values.  The previous approach had a couple of weaknesses (tests run out of order gave back different values, and could run out of values when the end of the list was hit).
-* **Changed build method signature**, previously there was an optional boolean 2nd parameter that determined whether we saved or not.  Refactored this into a different method called `buildWithoutSave()`
+* **Changed build method signature**, previously there was an optional boolean 2nd parameter that determined whether we saved or not.  Refactored this into a different method called `buildWithoutSave()`:
+
 
     build(mapOfParameters, false)  
 
@@ -28,7 +29,7 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * Extracted DomainInstanceBuilder from BuildTestDataService to make things more object oriented.  This class more naturally holds meta information that we need to build instances of a particular domain class type (rather than just having everything in scope through closure rules)
 * installation/upgrade modified so that we don't automatically install (or ask if you want to overwrite) the grails-app/conf/TestDataConfig.groovy file.  Asking the question if the file existed was causing issues with some automated build processes.  Instead, there's now a new grails script that will install the template:
 
-grails install-build-test-data-config-template
+    grails install-build-test-data-config-template
 
 * a number of other bugfixes
 
@@ -56,7 +57,7 @@ grails install-build-test-data-config-template
 * patch from jbarmash merged in fixing issue #30 and adding support for nested properties
 
 ### build-test-data 1.1.0 4-4-2010 
-* added buildLazy(Map) method that will find existing matching objects and will only create if no matches are found
+* added `buildLazy(Map)` method that will find existing matching objects and will only create if no matches are found
 
 ### build-test-data 1.1.1 6-26-2010 
 * added builder support for hasOne relationships
@@ -64,7 +65,7 @@ grails install-build-test-data-config-template
 
 ### build-test-data 1.1.2 12-17-2011 
 * upgraded to be fully compatible with Grails 2.0.0 (I believe it's still as backwards compatible as it was previously)
-* a number of bugfixes including issues #46 (remove hibernate dependency in plugin), #47 (contribution from isinev to enable more support of embedded objects), & #48 (remove dependency of GrailsMockErrors as grails 2.0 no longer includes it in war files)
+* a number of bugfixes including issues #46 (remove hibernate dependency in plugin), #47 (contribution from isinev to enable more support of embedded objects), & #48 (remove dependency of `GrailsMockErrors` as grails 2.0 no longer includes it in war files)
 
 
 ### build-test-data 2.0.0 2-9-2012 
