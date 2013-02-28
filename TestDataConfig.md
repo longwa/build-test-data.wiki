@@ -55,7 +55,7 @@ It follows the normal groovy config file pattern and you can also override thing
         }
     }
 
-=== Generating Dynamic Values ===
+### Generating Dynamic Values 
 
 If you have a need to have different values given to a domain object (possibly for a unique constraint), you can instead specify a closure in your config file.  This closure will be called and is expected to return the property value.  Here's an example that generates a unique title for a book:
 
@@ -74,7 +74,8 @@ void setUp() {
     grails.buildtestdata.TestDataConfigurationHolder.reset()
 }
 
-=== Test Specific Config ===
+### Test Specific Config 
+
 It's also possible to specify a config that is used during a particular test.  Just set the sampleData property on the TestDataConfigurationHolder to a map containing your configuration values, where the key in the map is the Domain class (with package) and the value is another map where the keys are property names and the values are the value to assign to the property.
 
 Using a static value:
@@ -110,7 +111,7 @@ After using this method, you'll likely want to call TestDataConfigurationHolder.
         grails.buildtestdata.TestDataConfigurationHolder.reset()
     }
 
-=== Turning off the build-test-data plugin in some environments ===
+### Turning off the build-test-data plugin in some environments 
 
 The build-test-data plugin should be safe and have no real impact on environments that it's build methods aren't used in.  If you'd still like to disable it (to gain a small startup performance benefit by not decorating the metaClass), you can set the enabled flag to false.  
 
