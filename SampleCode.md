@@ -1,4 +1,4 @@
-==== Using Test Data Plugin In Your Application ====
+#### Using Test Data Plugin In Your Application 
 
 Once you have the plugin installed, it should be as easy as calling build() on any of your domain objects in your tests.
 
@@ -12,7 +12,7 @@ The build method default is to attempt to save the populated domain object. You 
 
     domainObject.buildWithoutSave(myProperty:'myPropertyValue')
 
-==== Testing the Instantiation of Your Domain Objects ====
+#### Testing the Instantiation of Your Domain Objects 
 
 If you want to try testing the build plugin on all of your domain objects to see if it'll work out of the box for you, you can create an integration test to exercise the plugin:
 
@@ -39,7 +39,7 @@ And putting these contents in the new test/integration/TestDataTests.groovy file
         assert successful
     }
 
-==== Working with Unique Constraints ==== 
+#### Working with Unique Constraints 
 
 There currently isn't built-in support for uniqueness constraints, but it's pretty easy to get this working using a closure in the config file to generate a series of unique values.
 
@@ -56,7 +56,7 @@ If your test cares about this unique value, you'll likely want to reset the conf
 
     grails.buildtestdata.TestDataConfigurationHolder.reset()
 
-==== Building Objects and Building Associated Child Objects ====
+#### Building Objects and Building Associated Child Objects 
 
 When you have a parent object that you want to have specific child objects, here's one way this can be done. 
 
@@ -83,11 +83,12 @@ You can create an issue and then give it pages:
 
 We don't want to build the Page objects before we have the Issue otherwise the build method will create dummy issues in the database for each page (and that last assert would fail).
 
-==== Assigning System Wide Default Values ====
+#### Assigning System Wide Default Values 
 
 Having build assign system wide default property values, or give values to classes that are "distant" in the object graph from the object you're building can all be done with the [[TestDataConfig]] configuration file.
 
-==== Logging Information ====
+#### Logging Information 
+
 If you want to see the detail of what objects the plugin is trying to save, you can set the logging level for the DomainTestDataService and the DomainInstanceBuilder to info.  Just stick this line in your grails-app/conf/Config.groovy file in the log4j section
 
     info 'grails.app.service.grails.buildtestdata.BuildTestDataService'
