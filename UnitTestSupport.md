@@ -1,5 +1,7 @@
 As of Grails 2.0, build-test-data can `build()` domain objects in unit tests.
 
+**As of Grails 2.1.4, the responsibility of knowing which classes are related to each other has been forced down to the developer, this means that you'll need to manually `@Mock` all related classes in addition to using the `@Build` annotation.**
+
 To use it, you simply annotate your class with the `@Build` annotation (which supersedes the `@Mock(Domain)` annotation):
 
     import grails.buildtestdata.mixin.Build
@@ -11,8 +13,9 @@ To use it, you simply annotate your class with the `@Build` annotation (which su
             def author = Author.build()
         ...
 
-You can also pass in multiple domain object names to the annotation if desired:
+You can also pass in multiple domain object names to the annotation if desired (with multiple classes you'll likely also need to call mock on them in the same test):
 
+    @Mock([Author, Publisher, Role])
     @Build([Author, Publisher, Role])
 
 The plugin will analyze the constraints of the class(es) that you pass to the annotation.  It looks at the object's constraints and will automatically decorate the class with grails GORM methods and a `build()` method.  It will also walk the object graph for any non-nullable constraints and mock out related objects (so where a `Book` belongsTo and `Author` doing `@Build(Book)` will mock out both domain classes.
