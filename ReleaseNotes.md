@@ -93,3 +93,8 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * pull request #4 from @longwa - Allow build for domain classes that reference Abstract classes
 * pull request #5 from @tomdcc - Allow TestDataConfig closures to see values from specified properties or earlier-run closures
 
+### build-test-data 2.0.5 4-20-2013
+* fix compatibility issues with Grails 2.1.4 and later (see http://grails.org/2.1.4%20Release%20Notes)
+* performance improvements to both unit tests and integration tests
+* fix various issues with assigned keys and mocking of abstract classes
+* tested with 2.1.2, 2.1.4, and 2.2.1
