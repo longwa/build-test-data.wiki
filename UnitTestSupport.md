@@ -1,7 +1,5 @@
 As of Grails 2.0, build-test-data can `build()` domain objects in unit tests.
 
-**As of Grails 2.1.4, the responsibility of knowing which classes are related to each other has been forced down to the developer, this means that you'll need to manually `@Mock` all related classes in addition to using the `@Build` annotation.**
-
 To use it, you simply annotate your class with the `@Build` annotation (which supersedes the `@Mock(Domain)` annotation):
 
     import grails.buildtestdata.mixin.Build
