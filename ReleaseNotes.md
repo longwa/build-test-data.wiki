@@ -98,3 +98,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * performance improvements to both unit tests and integration tests
 * fix various issues with assigned keys and mocking of abstract classes
 * tested with 2.1.2, 2.1.4, and 2.2.1
+
+### build-test-data 2.0.6 9-29-2013
+* fix for grails 2.3 (see [pull request 7](https://github.com/tednaleid/build-test-data/pull/7))
