@@ -103,6 +103,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * fix for grails 2.3 (see [pull request 7](https://github.com/tednaleid/build-test-data/pull/7))
 
 ### build-test-data 2.0.7 11-03-2013
-* removed dependency on deprecated Grails `ApplicationHolder` (fixed #9)
-* took out graph logger which wasn't thread safe (fixes #11)
+* removed dependency on deprecated Grails `ApplicationHolder` (fixed [#9](https://github.com/tednaleid/build-test-data/issues/9))
+* took out graph logger which wasn't thread safe (fixes [#11](https://github.com/tednaleid/build-test-data/issues/11))
 * added checks to ensure that log level was appropriate before evaluating groovy strings
