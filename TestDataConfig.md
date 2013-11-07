@@ -113,6 +113,8 @@ After using this method, you'll likely want to call TestDataConfigurationHolder.
 
 ### Specifying transitive dependencies (unit tests only)
 
+For performance reasons, Grails will not `Mock` out your entire object model for a unit test.  It will only `Mock` those domain classes that you explicitly specify with the `@Mock` annotation.  Because the build-test-data `@Build` annotation relies on the default `@Mock` behavior in unit tests, it needs a little help to know which domain classes depend on other domain classes.   
+
 Occasionally it is necessary to build another object manually in your TestDataConfig file. Usually this will look something like this:
 
     'test.Book' {
@@ -127,11 +129,14 @@ Regardless, this introduces a hidden dependency when building the `Book` class. 
 
 Each key is the full package name of a domain object and the value is a List of either a Class or String indicating additional domains to include whenever the key object is built.
 
-The chain is recursive in that Author could, itself, have additional dependencies.
+The chain is recursive in that Author could, itself, have additional dependencies.  So if `Book` `belongsTo` an `Author` which `belongsTo` a `Publisher`, `build`ing a `Book` would give you all three without explicitly saying that a `Book` needs a `Publisher` with this:
+
+    unitAdditionalBuild = ['test.Book': [test.Author], 'test.Author': [test.Publisher]]
 
 Again, this is only needed for Unit testing as Grails includes all domain objects, by default, for integration tests.
 
 ### Default subclass when building abstract domain objects
+
 When build-test-data encounters a reference to an abstract class it will attempt to find a concrete subclass in order to satisfy the build. This will happen anytime you have a polymorphic association that is required in your object graph.
 
 By default, build-test-data will find all concrete subclasses, sort them alphabetically by class name, and return the first one in the list.
