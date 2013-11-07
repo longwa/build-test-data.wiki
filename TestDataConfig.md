@@ -111,6 +111,39 @@ After using this method, you'll likely want to call TestDataConfigurationHolder.
         grails.buildtestdata.TestDataConfigurationHolder.reset()
     }
 
+### Specifying transitive dependencies (unit tests only)
+
+Occasionally it is necessary to build another object manually in your TestDataConfig file. Usually this will look something like this:
+
+    'test.Book' {
+        author = {-> Author.build() }
+    }
+
+There are a number of reasons that you might want to do this. For complex object graphs, this may be necessary to prevent failures due to loops in the graph. Also, for some graphs, you may need to do a buildWithoutSave() or a buildLazy() for a particular association. It may also just be that you want to default an optional association, since build-test-data will only build out the graph for required properties.
+
+Regardless, this introduces a hidden dependency when building the `Book` class. If you only have `@Build([Book])` in your test case, you'll likely get a MethodMissing exception building `Author`. To resolve this issue, you may specify additional objects to mock each time Book is mocked:
+
+    unitAdditionalBuild = ['test.Book': [test.Author]]
+
+Each key is the full package name of a domain object and the value is a List of either a Class or String indicating additional domains to include whenever the key object is built.
+
+The chain is recursive in that Author could, itself, have additional dependencies.
+
+Again, this is only needed for Unit testing as Grails includes all domain objects, by default, for integration tests.
+
+### Default subclass when building abstract domain objects
+When build-test-data encounters a reference to an abstract class it will attempt to find a concrete subclass in order to satisfy the build. This will happen anytime you have a polymorphic association that is required in your object graph.
+
+By default, build-test-data will find all concrete subclasses, sort them alphabetically by class name, and return the first one in the list.
+
+By using the `abstractDefault` option, you can override this behavior globally to indicate which specific subclass is desired for a given base class.
+
+    abstractDefault = ['test.AbstractBook': MyBook, 'test.AbstractAuthor': Tolkien]
+
+In this example, any reference to `AbstractBook` in a domain class will build an instance of `MyBook` by default. If you only want to override the subclass for a particular domain object, you may want to consider just adding a default value in `sampleData` (see the section on transitive dependencies for more information).
+
+This default will also apply if you manually build an instance of an abstract class. `AbstractBook.build()` in this example will return a `MyBook` instance.
+
 ### Turning off the build-test-data plugin in some environments 
 
 The build-test-data plugin should be safe and have no real impact on environments that it's build methods aren't used in.  If you'd still like to disable it (to gain a small startup performance benefit by not decorating the metaClass), you can set the enabled flag to false.  
