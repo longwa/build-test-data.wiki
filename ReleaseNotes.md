@@ -106,3 +106,8 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * removed dependency on deprecated Grails `ApplicationHolder` (fixed [#9](https://github.com/tednaleid/build-test-data/issues/9))
 * took out graph logger which wasn't thread safe (fixes [#11](https://github.com/tednaleid/build-test-data/issues/11))
 * added checks to ensure that log level was appropriate before evaluating groovy strings
+
+### build-test-data 2.0.8 11-07-2013
+* sort subclass lookup by classname to prevent randomness for polymorphic associations
+* add ability to specify transitive dependencies in unit tests (fixes [#12](https://github.com/tednaleid/build-test-data/issues/12))
+* add ability to specify a default concrete class when building abstract classes (fixes [#13](https://github.com/tednaleid/build-test-data/issues/13)
