@@ -111,3 +111,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 * sort subclass lookup by classname to prevent randomness for polymorphic associations
 * add ability to specify transitive dependencies in unit tests (fixes [#12](https://github.com/tednaleid/build-test-data/issues/12))
 * add ability to specify a default concrete class when building abstract classes (fixes [#13](https://github.com/tednaleid/build-test-data/issues/13)
+
+### build-test-data 2.0.9 12-08-2013
+* A fix that was intended to be part of 2.0.8 (fixes [#18](https://github.com/tednaleid/build-test-data/issues/18))
