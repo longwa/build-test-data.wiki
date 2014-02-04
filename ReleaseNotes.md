@@ -117,3 +117,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.1.0 02-03-2013
 * Updated to support Lists/Collections (bags) hasMany relationships that have a min-size, previously only supported Sets (the default)
+
+### build-test-data 2.1.1 02-04-2013
+* fixed issue uncovered by list support where we were double adding to collections when we didn't need to, worked OK with sets as they were already unique, Lists/Collections were getting duplicates
