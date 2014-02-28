@@ -44,7 +44,7 @@ It follows the normal groovy config file pattern and you can also override thing
         }
     }
     environments {
-        development {
+        production {
             testDataConfig {
                 sampleData {
                     'com.example.Hotel' {
