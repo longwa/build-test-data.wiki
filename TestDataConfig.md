@@ -162,3 +162,14 @@ The build-test-data plugin should be safe and have no real impact on environment
     }
 
 By default, all environments are enabled so this flag is only required if you want to disable it.
+
+### Using a different name for TestDataConfig.groovy
+
+In some cases you need to have a different name for TestDataConfig.groovy. The reason could be, that you have project that depends on several inline plugins all using this plugin. If all plugins contains TestDataConfig.groovy you will end up with a compile error saying that TestDataConfig.groovy is duplicated in your classpath. 
+
+Using a different name by setting this in Config.groovy:
+
+    grails.buildtestdata.testDataConfig = "MyTestDataConfig"
+
+and rename your TestDataConfig.groovy to MyTestDataConfig.groovy
+
