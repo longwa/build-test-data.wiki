@@ -124,3 +124,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.1.2 03-05-2014
 * enhancement to allow `TestDataConfig.groovy` to have an alternate name with `Config.groovy` override, ex: `grails.buildtestdata.testDataConfig = "AlternativeTestDataConfig"` 
+
+### build-test-data 2.2.0 08-15-2014
+* adds support for `HibernateTestMixin` and `MongoDbTestMixin`, really any mixin that uses the `@Domain` annotation in unit tests.  Upgraded all plugin and test plugin apps to grails 2.4.3.
