@@ -127,3 +127,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.2.0 08-15-2014
 * adds support for `HibernateTestMixin` and `MongoDbTestMixin`, really any mixin that uses the `@Domain` annotation in unit tests.  Upgraded all plugin and test plugin apps to grails 2.4.3.
+
+### build-test-data 2.2.1 09-20-2014
+* fixes #38 - now handles circular reference for class heirarchy and will not double create objects in situations where you're using table-per-subclass/table-per-hierarchy.  
