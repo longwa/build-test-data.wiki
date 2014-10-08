@@ -130,3 +130,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.2.1 09-20-2014
 * fixes #38 - now handles circular reference for class heirarchy and will not double create objects in situations where you're using table-per-subclass/table-per-hierarchy.  
+
+### build-test-data 2.2.2 10-07-2014
+* support for java.sql.Timestamp
