@@ -1,4 +1,4 @@
-A sample configuration file is created at grails-app/conf/TestDataConfig.groovy if you run: 
+A sample configuration file is created at `grails-app/conf/TestDataConfig.groovy` if you run: 
 
     grails install-build-test-data-config-template
 
@@ -83,7 +83,7 @@ void setUp() {
 
 ### Test Specific Config 
 
-It's also possible to specify a config that is used during a particular test.  Just set the sampleData property on the TestDataConfigurationHolder to a map containing your configuration values, where the key in the map is the Domain class (with package) and the value is another map where the keys are property names and the values are the value to assign to the property.
+It's also possible to specify a config that is used during a particular test.  Just set the sampleData property on the `TestDataConfigurationHolder` to a map containing your configuration values, where the key in the map is the Domain class (with package) and the value is another map where the keys are property names and the values are the value to assign to the property.
 
 Using a static value:
 ```groovy
@@ -114,7 +114,7 @@ Using a closure for dynamic values:
     assertEquals "Holiday Inn", backToHolidayInn.name
 ```
 
-After using this method, you'll likely want to call TestDataConfigurationHolder.reset0 to put the configuration back to the normal config file.
+After using this method, you'll likely want to call `TestDataConfigurationHolder.reset()` to put the configuration back to the normal config file.
 ```groovy
     void tearDown() {
         grails.buildtestdata.TestDataConfigurationHolder.reset()
