@@ -17,7 +17,7 @@ Create an Author domain class:
     grails create-domain-class Author
 
 And give it the following contents:
-
+```groovy
     class Author {
         String firstName
         String lastName
@@ -32,13 +32,14 @@ And give it the following contents:
             "$firstName $lastName"
         }
     }
+```
 
 Then create a Book domain class:
 
     grails create-domain-class Book
 
 With these contents:
-
+```groovy
     class Book {
         String title
         Date published
@@ -57,17 +58,19 @@ With these contents:
             "$title published on $published by $author costs \$$price"
         }
     }
+```
 
 Now, load up the grails console and lets try build on our new domain objects:
 
     grails console
 
 And try this script:
-
+```groovy
     def a = Author.build()
     println "First Name: $a.firstName"
     println "Last Name: $a.lastName"
     println "Author ID: $a.id"
+```
 
 The plugin will automatically create a new Author object, populate the required firstName and lastName fields, and save the object (giving it an id).  If you run the script, you should see output like this:
 
@@ -78,8 +81,9 @@ The plugin will automatically create a new Author object, populate the required 
 By default, for String values, the plugin will just try to use the field name as the value (truncating or expanding as necessary if there are string length limitations).
 
 If you want to specify the first name, just pass that in a map that you pass to build on the first line:
-
+```groovy
     def a = Author.build(firstName: "Daniel")
+```
 
 That modified script prints:
 
@@ -90,13 +94,14 @@ That modified script prints:
 With Book, we have a more complex domain class.  It has a few different property types and it also has required related domain class of Author.
 
 If you don't care about any of the specific values on the book, you can simply call build() to have a valid, saved book instance:
-
+```groovy
     def b = Book.build()
     println "Book title: $b.title"
     println "Book price: $b.price"
     println "Book published: $b.published"
     println "Book author: $b.author"
     println "Book id: $b.id"
+```
 
 Prints: 
 
@@ -108,7 +113,7 @@ Prints:
     Book author id: 3
 
 Again, if you want to override some of the values, you can pass them in the map:
-
+```groovy
     def b = Book.build(title: "Tomorrow Midnight", author: Author.build(firstName: "Ray", lastName: "Bradbury") )
     println "Book title: $b.title"
     println "Book price: $b.price"
@@ -116,6 +121,7 @@ Again, if you want to override some of the values, you can pass them in the map:
     println "Book author: $b.author"
     println "Book id: $b.id"
     println "Book author id: $b.author.id"
+```
 
 Resulting in:
 
@@ -129,14 +135,15 @@ Resulting in:
 The build-test-data plugin lets you concentrate on the data that's pertinent to your test, rather than building and maintaing large datasets that aren't tailor made for your test.
 
 With the 1.1 release of the build-test-data, a new method called buildLazy has been added.  Before creating an object (and it's entire graph of required related objects) it will look to see if there's already an object that meets the build criteria.  If there is, it will return that, otherwise, it will create a new one:
-
+```groovy
     def b = Book.buildLazy(title: "Tomorrow Midnight")  // finds book created above with the existing author
     assert b.author.lastName == "Bradbury"
 
     def newBook = Book.buildLazy(title: "My Fancy New Book") // creates new book with author
     assert newBook != null
     assert newBook.author != null 
+```
 
-I find buildLazy to be really useful in grails console sessions where I want to create some dummy test data once and then do a number of operations on it.  Previously, I had to comment out all the creation logic so that new objects weren't getting created on every script execution.   Now it'll just return them and I can focus on writing the console code I wanted to try out rather than messing with the creation logic.
+I find buildLazy to be really useful in grails console sessions where I want to create some dummy test data once and then do a number of operations on it.  Previously, I had to comment out all the creation logic so that new objects weren't getting created on every script execution. Now it'll just return them and I can focus on writing the console code I wanted to try out rather than messing with the creation logic.
 
 See the [Sample Code](SampleCode) page for additional examples.
