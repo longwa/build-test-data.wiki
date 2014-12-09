@@ -3,8 +3,9 @@ Easy!  Just run this grails task in the root of your project:
     grails install-plugin build-test-data
 
 Now all of your domain classes have a static build() method on them that automatically generates a valid instance and saves it to the database.  You can start using it in your tests like this without any additional configuration:
-
+```groovy
     def author = Author.build()
+```
 
 Most domain objects should be able to be persisted without passing any parameters to build().  
 
