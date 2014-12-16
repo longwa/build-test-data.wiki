@@ -13,9 +13,10 @@ To use it, you simply annotate your class with the `@Build` annotation (which su
 ```
 
 You can also pass in multiple domain object names to the annotation if desired (with multiple classes you'll likely also need to call mock on them in the same test):
-
+```groovy
     @Mock([Author, Publisher, Role])
     @Build([Author, Publisher, Role])
+```
 
 The plugin will analyze the constraints of the class(es) that you pass to the annotation.  It looks at the object's constraints and will automatically decorate the class with grails GORM methods and a `build()` method.  It will also walk the object graph for any non-nullable constraints and mock out related objects (so where a `Book` belongsTo and `Author` doing `@Build(Book)` will mock out both domain classes.
 
