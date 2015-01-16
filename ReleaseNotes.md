@@ -133,3 +133,6 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.2.2 10-07-2014
 * support for java.sql.Timestamp
+
+### build-test-data 2.2.3 2015-01-15
+* convert to java circular reference class to avoid Java7/Java8 issues
