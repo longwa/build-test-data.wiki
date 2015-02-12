@@ -14,10 +14,12 @@ Create a new application called bookstore and install the build-test-data plugin
 
 Create an Author domain class:
 
-    grails create-domain-class Author
+    grails create-domain-class com.example.Author
 
 And give it the following contents:
 ```groovy
+    package com.example
+
     class Author {
         String firstName
         String lastName
@@ -36,10 +38,12 @@ And give it the following contents:
 
 Then create a Book domain class:
 
-    grails create-domain-class Book
+    grails create-domain-class com.example.Book
 
 With these contents:
 ```groovy
+    package com.example
+
     class Book {
         String title
         Date published
@@ -66,6 +70,7 @@ Now, load up the grails console and lets try build on our new domain objects:
 
 And try this script:
 ```groovy
+    import com.example.*
     def a = Author.build()
     println "First Name: $a.firstName"
     println "Last Name: $a.lastName"
@@ -95,6 +100,7 @@ With Book, we have a more complex domain class.  It has a few different property
 
 If you don't care about any of the specific values on the book, you can simply call build() to have a valid, saved book instance:
 ```groovy
+    import com.example.*
     def b = Book.build()
     println "Book title: $b.title"
     println "Book price: $b.price"
@@ -114,6 +120,7 @@ Prints:
 
 Again, if you want to override some of the values, you can pass them in the map:
 ```groovy
+    import com.example.*
     def b = Book.build(title: "Tomorrow Midnight", author: Author.build(firstName: "Ray", lastName: "Bradbury") )
     println "Book title: $b.title"
     println "Book price: $b.price"
@@ -136,6 +143,8 @@ The build-test-data plugin lets you concentrate on the data that's pertinent to 
 
 With the 1.1 release of the build-test-data, a new method called buildLazy has been added.  Before creating an object (and it's entire graph of required related objects) it will look to see if there's already an object that meets the build criteria.  If there is, it will return that, otherwise, it will create a new one:
 ```groovy
+    import com.example.*
+
     def b = Book.buildLazy(title: "Tomorrow Midnight")  // finds book created above with the existing author
     assert b.author.lastName == "Bradbury"
 
