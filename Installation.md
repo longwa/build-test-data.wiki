@@ -2,6 +2,18 @@ Easy!  Just run this grails task in the root of your project:
 
     grails install-plugin build-test-data
 
+_Since Grails 2.3, it is no longer possible to install plugins using the install-plugin command._
+_Plugins must be declared in the grails-app/conf/BuildConfig.groovy file._
+
+_Example:_
+_grails.project.dependency.resolution = {_
+   _..._
+   _plugins {_
+      _compile ":build-test-data:2.4.0"_
+   _}_
+_}_
+
+
 Now all of your domain classes have a static build() method on them that automatically generates a valid instance and saves it to the database.  You can start using it in your tests like this without any additional configuration:
 ```groovy
     def author = Author.build()
