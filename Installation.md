@@ -6,6 +6,7 @@ _Since Grails 2.3, it is no longer possible to install plugins using the install
 _Plugins must be declared in the grails-app/conf/BuildConfig.groovy file._
 
 Example:
+
     grails.project.dependency.resolution = {
        ...
        plugins {
