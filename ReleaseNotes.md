@@ -136,3 +136,7 @@ If you were never passing this optional second parameter, you shouldn't need to 
 
 ### build-test-data 2.2.3 2015-01-15
 * convert to java circular reference class to avoid Java7/Java8 issues
+
+### build-test-data 2.4.0 2015-02-06
+* Now requires grails 2.4+ because of some underlying optimizations that don't exist in earlier grails
+* if you're on grails < 2.4 (but greater than 2.0), you can use `compile ":build-test-data:2.2.3"`, that's the last version that works with pre grails 2.4
