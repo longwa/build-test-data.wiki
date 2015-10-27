@@ -1,7 +1,11 @@
-A sample configuration file is created at `grails-app/conf/TestDataConfig.groovy` if you run: 
+If you are using Grails 2.x, you can create a sample configuration file is created at `grails-app/conf/TestDataConfig.groovy` by running: 
 
     grails install-build-test-data-config-template
 
+For Grails 3.x, you will need to manually create a TestDataConfig.groovy (using the examples below as a starting point):
+
+    src/test/resources/TestDataConfig.groovy
+___
 The config file is most useful when you are building a class that has dependencies on an entire object graph and you want to be able to control some of the values in the object graph that gets created automatically.
 
 For example, if you're building a Book, and a Book has an Author which has a Publisher.  If you want to control the name of the publisher (without manually creating the entire object graph by hand), you can instead specify in the config file that when publishers are created, they should be named X:
@@ -182,9 +186,17 @@ By default, all environments are enabled so this flag is only required if you wa
 
 In some cases you need to have a different name for `TestDataConfig.groovy`. The reason could be, that you have project that depends on several inline plugins all using this plugin. If all plugins contains `TestDataConfig.groovy` you will end up with a compile error saying that `TestDataConfig.groovy` is duplicated in your classpath. 
 
-Using a different name by setting this in Config.groovy:
+Using a different name by setting this in Config.groovy (or application.groovy for Grails 3):
 ```groovy
     grails.buildtestdata.testDataConfig = "MyTestDataConfig"
+```
+
+With Grails 3, you would add to application.yml:
+
+```yml
+    grails:
+        buildtestdata:
+            testDataConfig: "MyTestDataConfig"
 ```
 
 and rename your `TestDataConfig.groovy` to `MyTestDataConfig.groovy`
