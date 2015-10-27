@@ -1,6 +1,6 @@
 #### Grails 2.3 and Lower
 
-- Add `test ":build-test-data:2.2.3"` to grails-app/conf/BuildConfig.groovy
+Add `test ":build-test-data:2.2.3"` to grails-app/conf/BuildConfig.groovy
 
 #### Grails 2.4 and 2.5
 
@@ -9,7 +9,7 @@ Add `test ":build-test-data:2.4.0"` to grails-app/conf/BuildConfig.groovy
 #### Grails 3.0 and Later
 
 Add `testCompile "org.grails.plugins:build-test-data:3.0.0"` to build.gradle (dependencies section)
-
+___
 Now all of your domain classes have a static build() method on them that automatically generates a valid instance and saves it to the database.  You can start using it in your tests like this without any additional configuration:
 ```groovy
     def author = Author.build()
