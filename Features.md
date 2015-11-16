@@ -31,7 +31,7 @@ Constraints not directly supported:
 
 - [scale](http://grails.org/doc/latest/ref/Constraints/matches.html)
 - [validator](http://grails.org/doc/latest/ref/Constraints/validator.html) - custom validators can have all kinds of business logic in them and there isn't a programmatic way to interrogate this.  If the test value that's tried doesn't pass your logic, you'll need to provide a value, or mock out the calls that the validator makes so that it passes. 
-- [unique](http://grails.org/doc/latest/ref/Constraints/unique.html) - not directly supported but it's possible to specify your own unique value in a config file as demonstrated on the [Sample Code](SampleCode) page.
+- [unique](http://grails.org/doc/latest/ref/Constraints/unique.html) - not directly supported but it's possible to specify your own unique value in a config file as demonstrated on the [Sample Code](Sample Code) page.
 - [notEqual](http://grails.org/doc/latest/ref/Constraints/notEqual.html)   - unlikely that our test data would match this, could be supported in the future
 
 A sample value will be tried for these constraints, but is not guaranteed to work.  If the generated value doesn't work, default test data values can be given at the domain class level in a [TestDataConfig](TestDataConfig).groovy file or as a parameter to the build method.
