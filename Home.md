@@ -38,9 +38,9 @@ In a unit test, you'll just use an annotation to let it know what domain class y
 * [Features](wiki/Features)
 * [Overview Presentation](http://www.slideshare.net/tednaleid/grails-buildtestdata-plugin-1723277)
 * [Installation](wiki/Installation)
-* [Basic Usage](wiki/BasicUsage)
-* [Unit Test Support](wiki/UnitTestSupport) - as of Grails 2.0
-* [Sample Code](wiki/SampleCode)
-* [Configuration using TestDataConfig](wiki/TestDataConfig)
-* [Other Test Data Creation Patterns](wiki/OtherTestDataCreationStrengthsWeaknesses)
-* [Release Notes/Upgrade Instructions](wiki/ReleaseNotes)
+* [Basic Usage](wiki/Basic-Usage)
+* [Unit Test Support](wiki/Unit-Test-Support) - as of Grails 2.0
+* [Sample Code](wiki/Sample-Code)
+* [Configuration using TestDataConfig](wiki/Test-Data-Config)
+* [Other Test Data Creation Patterns](wiki/Other-Test-Data-Creation-Strengths-Weaknesses)
+* [Release Notes/Upgrade Instructions](wiki/Release-Notes)
