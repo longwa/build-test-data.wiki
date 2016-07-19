@@ -19,4 +19,4 @@ Most domain objects should be able to be persisted without passing any parameter
 
 For ones that can't be, or if you want to have finer control over the kind of data that they get injected with, there is a config file that gets installed at grails-app/conf/TestDataConfig.groovy.  See the [[TestDataConfig]] page for more information about the kind of control that you have over how data is automatically constructed.
 
-See the [[BasicUsage]] page for additional quick start information.
+See the [[Basic Usage]] page for additional quick start information.
