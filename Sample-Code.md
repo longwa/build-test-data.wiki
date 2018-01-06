@@ -90,14 +90,11 @@ Having build assign system wide default property values, or give values to class
 
 #### Logging Information 
 
-If you want to see the detail of what objects the plugin is trying to save, you can set the logging level for the DomainTestDataService and the DomainInstanceBuilder to info.  Just stick this line in your `grails-app/conf/Config.groovy` file in the log4j section
+If you want to see the detail of what objects the plugin is trying to save, you can set the logging level for the DomainTestDataService and the DomainInstanceBuilder to info.  Just stick this line in your 'logback.groovy'
 ```groovy
-info 'grails.app.service.grails.buildtestdata.BuildTestDataService'
-info 'grails.buildtestdata.DomainInstanceBuilder'
+logger("grails.buildtestdata.DomainInstanceBuilder", INFO)
 ```
 If you want to see all of the gory detail about what the plugin is doing as it traverses the object graph and examines each property, set the logging level to debug and add in the property handlers:
 ```groovy
-debug 'grails.app.service.grails.buildtestdata.BuildTestDataService'
-debug 'grails.buildtestdata.DomainInstanceBuilder'
-debug 'grails.buildtestdata.handler'
+logger("grails.buildtestdata", DEBUG)
 ```
