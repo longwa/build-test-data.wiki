@@ -140,3 +140,11 @@ If you were never passing this optional second parameter, you shouldn't need to 
 ### build-test-data 2.4.0 2015-02-06
 * Now requires grails 2.4+ because of some underlying optimizations that don't exist in earlier grails
 * if you're on grails < 2.4 (but greater than 2.0), you can use `compile ":build-test-data:2.2.3"`, that's the last version that works with pre grails 2.4
+
+### build-test-data 3.0.1 2016-10-01
+* Support for Grails 3
+
+### build-test-data 3.3.0 2018-01-08
+* Support for Grails 3.3
+* Major cleanup of DomainInstanceBuilder
+* Performance improvements including mostly CompileStatic
