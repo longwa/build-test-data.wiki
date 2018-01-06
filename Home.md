@@ -15,18 +15,6 @@ Once installed, all you have to do is call the new "build" method on your domain
     def a = Author.build()
 ```
 
-In a unit test, you'll just use an annotation to let it know what domain class you'd like to build 
-```groovy
-    import grails.buildtestdata.mixin.Build
-
-    @Build(Author)
-    class AuthorUnitTests {
-
-        void testAuthorStuff() {
-            def author = Author.build()
-        ...
-```
-
 ### Plugin Objectives 
 
 * The definition of the domain objects under test should be next to the test code, this improves test comprehension.
