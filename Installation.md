@@ -1,16 +1,14 @@
-#### Grails 2.3 and Lower
+### Grails 3.3.x and Later
+Add `testCompile "org.grails.plugins:build-test-data:3.3.0.RC1"` to build.gradle
 
-Add `test ":build-test-data:2.2.3"` to grails-app/conf/BuildConfig.groovy
+#### Grails 3.0.x to 3.2.x
+Add `testCompile "org.grails.plugins:build-test-data:3.0.1"` to build.gradle (dependencies section)
 
-#### Grails 2.4 and 2.5
-
+#### Grails 2.4.x and 2.5.x
 Add `test ":build-test-data:2.4.0"` to grails-app/conf/BuildConfig.groovy
 
-#### Grails 3.0 and Later
-
-Add `testCompile "org.grails.plugins:build-test-data:3.0.1"` to build.gradle (dependencies section)
 ___
-Now all of your domain classes have a static build() method on them that automatically generates a valid instance and saves it to the database.  You can start using it in your tests like this without any additional configuration:
+Now all of your domain classes implement the BuildTestDataEntity trait and have a static build() method that automatically generates a valid instance and saves it to the database.  You can start using it in your integration tests like this without any additional configuration:
 ```groovy
     def author = Author.build()
 ```
