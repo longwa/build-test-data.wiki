@@ -1,7 +1,5 @@
 The plugin should be able to generate simple to moderately complex objects and satisfy all of their constraints right out of the box without any additional configuration.
 
-Further refinements to the object graph persistence are being worked on, and it's definitely possible to get your domain objects configured such that the plugin (or any other code) will be unable to automatically create and save an object.
-
 #### Simple Application Example 
 
 Create a new application called bookstore and install the build-test-data plugin:
