@@ -2,7 +2,7 @@
 Add `testCompile "org.grails.plugins:build-test-data:3.3.0.RC1"` to build.gradle
 
 #### Grails 3.0.x to 3.2.x
-Add `testCompile "org.grails.plugins:build-test-data:3.0.1"` to build.gradle (dependencies section)
+Add `testCompile "org.grails.plugins:build-test-data:3.0.1"` to build.gradle
 
 #### Grails 2.4.x and 2.5.x
 Add `test ":build-test-data:2.4.0"` to grails-app/conf/BuildConfig.groovy
