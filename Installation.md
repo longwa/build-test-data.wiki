@@ -1,5 +1,5 @@
 ### Grails 3.3.x and Later
-Add `testCompile "org.grails.plugins:build-test-data:3.3.0.RC1"` to build.gradle
+See new documentation at: http://longwa.github.io/build-test-data/index
 
 #### Grails 3.0.x to 3.2.x
 Add `testCompile "org.grails.plugins:build-test-data:3.0.1"` to build.gradle
